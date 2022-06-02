@@ -14,16 +14,16 @@ Here we will present two tables of average and standard deviation of the hits@k 
 
 Results table for extracting: chemical compound (C), bioactivity (B), specie (S), collection site (L), and isolation type (T). Performance metric with the average and standard deviation of the metric hits@k and k is respectively: 50, 5, 50, 10, and 1. The highest averages and lowest standard deviations for each extraction are bold.
 
-<style type="text/css">
-.tg  {border-collapse:collapse;border-spacing:0;}
-.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top}
-.tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top}
-.tg .tg-uzvj{border-color:inherit;font-weight:bold;text-align:center;vertical-align:middle}
-</style>
+`<style type="text/css">`
+`.tg  {border-collapse:collapse;border-spacing:0;}`
+`.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;`
+  `overflow:hidden;padding:10px 5px;word-break:normal;}`
+`.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;`
+  `font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}`
+`.tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top}`
+`.tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top}`
+`.tg .tg-uzvj{border-color:inherit;font-weight:bold;text-align:center;vertical-align:middle}`
+`</style>`
 <table class="tg">
 <thead>
   <tr>
