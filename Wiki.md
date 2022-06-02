@@ -1,5 +1,3 @@
-# NaPKE Wiki
-
 Welcome to NaPKE Wiki! Here we will present complete results, the data used in the experiments and other tips for the usability of the methods and the source code of the experiments.
 
 ## Data
