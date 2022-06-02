@@ -12,7 +12,7 @@ Here we will present two tables of average and standard deviation of the hits@k 
 
 **Table 1**
 
-Results table for extracting: chemical compound (C), bioactivity (B), specie (S), collection site (L), and isolation type (T). Performance metric with the average and standard deviation of the metric hits@k and k is respectively: 50, 5, 50, 10, and 1. The highest averages and lowest standard deviations for each extraction are bold.
+Results table for extracting: chemical compound (C), bioactivity (B), specie (S), collection site (L), and isolation type (T). Performance metric with the average and standard deviation of the metric hits@k and k is respectively: 50, 5, 50, 10, and 1.
 
 <table class="tg">
 <thead>
