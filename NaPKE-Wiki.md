@@ -76,29 +76,39 @@ We compare four different unsupervised graph embedding methods for our knowledge
 
 We use NubbeDB ontology (https://github.com/AKSW/dinobbio/tree/main/ontology) for property prediction. We extract five different properties: (1) name, (2) bioactivity, (3) specie, (4) collection site, and (5) isolation type. We use different values of k proportionally to the property-value prediction difficulty. For instance, it is significantly more challenging to predict the right natural product name than it is to predict the isolation type because there are considerable fewer exemplars in the traning data set for natural product than there is for isolation type. For that we evaluated with different k from 1 to 50, considering values multiples of 5.
 
-Table 1 shows the results from experiments extracting five different natural product properties from biochemical academic papers. They are presented on different values of k to the hits@k metric: (1) name, k = 50; (2) bioactivity, k = 5; (3) specie, k = 50; (4) collection site, k = 20; and (5) isolation type, k = 1. The final k value for each extraction is defined either when a score higher than 0.50 is achieved at any evaluation stage or the upper limit of k = 50. The final k value for each extraction is defined either when a score higher than 0.50 is achieved at any evaluation stage or the upper limit of k = 50.
-
 #### Graphs
+
+The graphs show the results from experiments extracting five different natural product properties from biochemical academic papers. Each graph presents different property extraction and values of k to the hits@k metric: (1) name, k = 50; (2) bioactivity, k = 5; (3) specie, k = 50; (4) collection site, k = 20; and (5) isolation type, k = 1. The final k value for each extraction is defined either when a score higher than 0.50 is achieved at any evaluation stage or the upper limit of k = 50. The final k value for each extraction is defined either when a score higher than 0.50 is achieved at any evaluation stage or the upper limit of k = 50.
 
 **Graph 1 - compound name extraction**
 
 ![compound_name](https://github.com/AKSW/NaPKE/blob/main/images/hits_execution_times_doi_name.png?raw=true)
 
+In graph 1, we can see that only Metapath2Vec achieved better performance on the compound name extraction at the 4th evaluation stage than the previous stages. We can see that the execution time of every algorithm reduces as the evaluation stages progresses. This happens because the time it takes to calculate the similarity is also measured. We can also see that on the 4th evaluation stage EPHEN's execution time becomes lower than Metapah2Vec's, even though Metapah2Vec is implemented as a parallel algorithm while EPHEN is sequential. This happens because EPHEN can generate embeddings for new nodes and links by iterating further while all the other methods must reconstruct the embeddings from zero.
+
 **Graph 2 - bioactivity extraction**
 
 ![bioactivity](https://github.com/AKSW/NaPKE/blob/main/images/hits_execution_times_doi_bioActivity.png?raw=true)
+
+In graph 2 EPHEN's performance increases throughout the evaluation stages on the bioactivity extraction scenario and is also above our treshold of 0.50 with the hits@5 metric. We can also see a more clear separation of the execution time of DeepWalk and Node2Vec as well as the same behavior between Metapath2Vec and EPHEN's execution times.
 
 **Graph 3 - collection specie extraction**
 
 ![specie](https://github.com/AKSW/NaPKE/blob/main/images/hits_execution_times_doi_collectionSpecie.png?raw=true)
 
+In graph 3, the collection specie extraction scenario the treshold of 0.50 was achieved in a hits@50 metric. It is also another scenario where Metapath2Vec achieves both: the best performance in all evaluation stages and is also able to have the best results in the 4th evaluation stage. This shows us that Metapath2Vec can't position the correct link at the first position as best as EPHEN, but is better at keeping a middle ground when it comes to larger ks in the hits@k metric. 
+
 **Graph 4 - collection site extraction**
 
 ![collection_site](https://github.com/AKSW/NaPKE/blob/main/images/hits_execution_times_doi_collectionSite.png?raw=true)
 
+In graph 4, the collection site extraction, is another scenario where the performance both increases throughout the evaluations stages for EPHEN. In this more challenging scenario Node2Vec and DeepWalk manage to achieve best and second best performance respectively in the first evaluation scenario, but their performance drops steadly throughout the evaluation stages while Metapath2Vec's performance is maintained throughout the evaluation stages and EPHEN's increases.
+
 **Graph 5 - collection type extraction**
 
 ![extraction_type](https://github.com/AKSW/NaPKE/blob/main/images/hits_execution_times_doi_collectionType.png?raw=true)
+
+In graph 5 we see once again that EPHEN is better at positioning the correct link on the top of the list, while the apparent performance of Metapath2Vec decreases with lower ks since the collection type extraction is the only scenario where EPHEN achieved 0.75 hits@1.
 
 #### Tables 
 
@@ -108,7 +118,7 @@ Table 2 shows the results from experiments extracting five different natural pro
 
 **Table 1**
 
-Results table for extracting: chemical compound (C), bioactivity (B), specie (S), collection site (L), and isolation type (T). Performance metric with the average and standard deviation of the metric hits@k and k is respectively: 50, 5, 50, 10, and 1.
+Results table for extracting: chemical compound (C), bioactivity (B), specie (S), collection site (L), and isolation type (T). Performance metric with the average and standard deviation of the metric hits@k and k is respectively: 50, 5, 50, 20, and 1.
 
 <table class="tg">
 <thead>
@@ -212,31 +222,31 @@ Results table for extracting: chemical compound (C), bioactivity (B), specie (S)
   <tr>
     <td class="tg-0pky" rowspan="4">L</td>
     <td class="tg-0pky">1st</td>
-    <td class="tg-0pky">0.29 ± 0.05</td>
-    <td class="tg-0pky">0.27 ± 0.06</td>
-    <td class="tg-0pky">0.21 ± 0.04</td>
-    <td class="tg-0pky">0.37 ± 0.05</td>
+    <td class="tg-0pky">0.56 ± 0.06</td>
+    <td class="tg-0pky">0.57 ± 0.05</td>
+    <td class="tg-0pky">0.40 ± 0.05</td>
+    <td class="tg-0pky">0.53 ± 0.03</td>
   </tr>
   <tr>
     <td class="tg-0pky">2nd</td>
-    <td class="tg-0pky">0.19 ± 0.04</td>
-    <td class="tg-0pky">0.14 ± 0.04</td>
-    <td class="tg-0pky">0.23 ± 0.02</td>
-    <td class="tg-0pky">0.40 ± 0.06</td>
+    <td class="tg-0pky">0.41 ± 0.05</td>
+    <td class="tg-0pky">0.36 ± 0.08</td>
+    <td class="tg-0pky">0.42 ± 0.04</td>
+    <td class="tg-0pky">0.52 ± 0.06</td>
   </tr>
   <tr>
     <td class="tg-0pky">3rd</td>
-    <td class="tg-0pky">0.14 ± 0.04</td>
-    <td class="tg-0pky">0.11 ± 0.04</td>
-    <td class="tg-0pky">0.23 ± 0.05</td>
-    <td class="tg-0pky">0.41 ± 0.07</td>
+    <td class="tg-0pky">0.38 ± 0.06</td>
+    <td class="tg-0pky">0.28 ± 0.04</td>
+    <td class="tg-0pky">0.42 ± 0.08</td>
+    <td class="tg-0pky">0.55 ± 0.04</td>
   </tr>
   <tr>
     <td class="tg-0pky">4th</td>
-    <td class="tg-0pky">0.12 ± 0.06</td>
-    <td class="tg-0pky">0.11 ± 0.05</td>
-    <td class="tg-0pky">0.19 ± 0.08</td>
-    <td class="tg-0pky">0.42 ± 0.05</td>
+    <td class="tg-0pky">0.29 ± 0.05</td>
+    <td class="tg-0pky">0.23 ± 0.10</td>
+    <td class="tg-0pky">0.40 ± 0.12</td>
+    <td class="tg-0pky">0.55 ± 0.06</td>
   </tr>
   <tr>
     <td class="tg-0pky" rowspan="4">T</td>
