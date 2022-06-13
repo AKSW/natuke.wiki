@@ -1,4 +1,4 @@
-Welcome to NatUKE Wiki! Here we present an extension from the paper, with more results data and discussions. We also provide a preview of the data used in the experiments and the access to said data.
+Welcome to NatUKE Wiki! Here we present usability explanations and an extension from the paper with more results data and discussions. We also provide a preview of the data used in the experiments and the access to said data.
 
 ## Usability
 
