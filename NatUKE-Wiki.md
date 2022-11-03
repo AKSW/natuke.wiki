@@ -66,7 +66,46 @@ In order to simulate a scenario whereas new training data is constantly added to
 
 **Data**
 
-The data set used for evaluation as well as training was generated from hundreds of peer reviewed scientific articles where the information on more than 2,000 natural products were extracted. The data set was built manually by chemistry specialists that read the articles annotating four relevant properties associated with each natural product discussed in the paper: (I) metabolic class and (II) bioactivity, (III) species from where natural products were extracted, and (IV) collection site of this species.
+The data set used for evaluation as well as training was generated from hundreds of peer reviewed scientific articles where the information on more than 2,000 natural products were extracted. The data set was built manually by chemistry specialists that read the articles annotating four relevant properties associated with each natural product discussed in the paper: (I) metabolic class and (II) bioactivity, (III) species from where natural products were extracted, and (IV) collection site of this species. 
+
+The dataset can be found in different formats:
+
+- Linked Data: [http://nubbe.aksw.org](http://nubbe.aksw.org)
+- Spreadsheet: [https://tinyurl.com/2p99u3jv](https://tinyurl.com/2p99u3jv)
+
+For the benchmark data was extracted from the linked data endpoint and then joined with the spreadsheet for missing values, with the following SPARQL query:
+
+```
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nubbe: <http://nubbe.db/>
+PREFIX nubbeprop: <http://nubbe.db/property/>
+PREFIX nubbeclass: <http://nubbe.db/class/>
+
+SELECT DISTINCT 
+  ?doi ?bioActivity ?collectionSpecie ?collectionSite ?collectionType ?molType ?molecularMass ?monoisotropicMass ?cLogP ?tpsa
+  ?numberOfLipinskiViolations ?numberOfH_bondAcceptors ?numberOfH_bondDonors ?numberOfRotableBonds ?molecularVolume ?smile
+WHERE {
+  ?data     nubbeprop:doi                           ?doi                          .
+  OPTIONAL {
+    ?data   nubbeprop:biologicalActivity            ?bioActivity                  ;
+            nubbeprop:collectionSpecie              ?collectionSpecie             ;
+            nubbeprop:collectionSite                ?collectionSite               ;
+            nubbeprop:collectionType                ?collectionType               ;
+            rdf:type                                ?molType                      ;
+            nubbeprop:molecularMass                 ?molecularMass                ;
+            nubbeprop:monoisotropicMass             ?monoisotropicMass            ;
+            nubbeprop:cLogP                         ?cLogP                        ;
+            nubbeprop:tpsa                          ?tpsa                         ;
+            nubbeprop:numberOfLipinskiViolations    ?numberOfLipinskiViolations   ;
+            nubbeprop:numberOfH-bondAcceptors       ?numberOfH_bondAcceptors      ;
+            nubbeprop:numberOfH-bondDonors          ?numberOfH_bondDonors         ;
+            nubbeprop:numberOfRotableBonds          ?numberOfRotableBonds         ;
+            nubbeprop:molecularVolume               ?molecularVolume              ;
+            nubbeprop:smile                         ?smile                        .
+  }
+}
+```
 
 **Models**
 
